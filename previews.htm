@@ -47,15 +47,15 @@
 <body>
 <main>
   <h1>WLED effect previews</h1>
-  <p id="intro">See what an effect looks like before you use it. Press and hold a preview to enlarge it.</p>
+  <p id="intro">All the WLED effects, moving, in your colors. Press and hold one to see it bigger.</p>
   <div class="box" id="connect">
-    <div id="online" hidden><b>Use it with your own WLED</b>
-      <p class="muted">This demo can't reach your lights: browsers don't let a secure (https) page talk to devices at home. Put the page on your WLED instead:</p>
-      <ol class="muted"><li><a href="previews.htm" download="previews.htm">Download previews.htm</a> (one small file).</li>
-        <li>Open <code>http://your-wled-address/edit</code> and upload it there.</li>
-        <li>Open <code>http://your-wled-address/previews.htm</code>. Tap an effect to use it.</li></ol>
-      <p class="muted">Or just open the downloaded file on a computer and type your WLED's address.</p></div>
-    <form id="form" class="row" hidden><label>Address of your WLED<input id="address" placeholder="192.168.1.50 or wled-name.local" autocomplete="off" autocapitalize="none" spellcheck="false" size="26"></label><button>Connect</button></form>
+    <div id="online" hidden><b>Want this on your own WLED?</b>
+      <p class="muted">This is just the demo, so tapping won't change your lights. To use it for real, put the page on your WLED:</p>
+      <ol class="muted"><li><a href="previews.htm" download="previews.htm">Download previews.htm</a>. It's one small file.</li>
+        <li>Open <code>http://YOUR-WLED-IP/edit</code> and upload it.</li>
+        <li>Open <code>http://YOUR-WLED-IP/previews.htm</code> and tap an effect.</li></ol>
+      <p class="muted">You can also just open the file on your computer and type in your WLED's IP.</p></div>
+    <form id="form" class="row" hidden><label>Your WLED's IP<input id="address" placeholder="192.168.1.50 or wled-name.local" autocomplete="off" autocapitalize="none" spellcheck="false" size="26"></label><button>Connect</button></form>
     <p id="status" class="muted" role="status" style="margin:8px 0 0" hidden></p>
   </div>
   <div class="row">
@@ -71,9 +71,8 @@
     <input id="search" type="search" placeholder="Search" aria-label="Search effects" size="12">
   </div>
   <div id="list"></div>
-  <p class="muted" style="margin-top:24px">Recorded from WLED 16.0.1 with 300 LEDs at each effect's default settings. Slow effects play faster in the list; enlarged ones play at their real speed.
-    Effects that react to sound follow WLED's built-in pretend music.
-    <a href="https://github.com/exznomak/wled-effect-previews">Source and details</a>. Not part of the WLED project.</p>
+  <p class="muted" style="margin-top:24px">Recorded on a 300 LED strip with WLED 16.0.1 and each effect's default settings. Slow effects are sped up a little in the list. Hold one to see its real speed.
+    <a href="https://github.com/exznomak/wled-effect-previews">More on GitHub</a>. Not an official WLED page.</p>
 </main>
 <div id="big" aria-hidden="true" hidden><b></b><span class="pic"><canvas></canvas></span><small class="muted"></small></div>
 <div id="message" role="status" hidden></div>
@@ -671,7 +670,7 @@ async function showColors() {
 list.addEventListener("click", async event => {
   const picture = byButton.get(event.target.closest("button"));
   if (!picture || performance.now() - holdEnded < 400) return;  // letting go after a hold does not pick the effect
-  if (!base) return message(location.protocol === "https:" ? "This is a demo. See above how to use it with your WLED." : "Connect to your WLED first");
+  if (!base) return message(location.protocol === "https:" ? "Just a demo. The steps for your own WLED are at the top." : "Connect to your WLED first");
   const {effect} = picture, seg = {...effect.defaults, fx: effectNumber(effect)};  // without an id: all selected segments
   if ($("colors").value !== "now") seg.pal = +$("colors").value;
   try {

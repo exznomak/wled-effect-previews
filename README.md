@@ -1,50 +1,64 @@
 # WLED effect previews
 
-See what a [WLED](https://github.com/wled/WLED) effect looks like before you use it: moving previews of 161 effects, in the colors of your own palette. Tap one and it runs on your lights.
+WLED has a ton of effects, and names like "Phased Noise" or "Washing Machine" don't tell you much. I got tired of tapping through them one by one to find something nice for the strip behind my TV, so this is a page that shows all of them moving, in your own colors.
 
-**[Open the demo](https://exznomak.github.io/wled-effect-previews/)** (no WLED needed)
+**[Try the demo](https://exznomak.github.io/wled-effect-previews/)** (you don't need a WLED for that)
 
-![The list of effects with their previews](screenshot.png)
+![Effect list with previews](screenshot.png)
 
-- Press and hold a preview to enlarge it at its real speed.
-- Shows a straight strip, or a strip around a TV with its glow on the wall.
-- Filter by how much of the palette an effect really shows.
+Tap an effect to run it on your lights. Press and hold to see it bigger.
 
-## Use it with your WLED
+## Putting it on your WLED
 
-1. Download [previews.htm](https://exznomak.github.io/wled-effect-previews/previews.htm) (right-click, save as). It is one file of about 60 KB.
-2. Open `http://your-wled-address/edit` and upload it there. Keep the name `previews.htm`. **Do not name it `index.htm`:** that would hide WLED's own page.
-3. Open `http://your-wled-address/previews.htm`.
+1. Download [previews.htm](https://exznomak.github.io/wled-effect-previews/previews.htm). Right-click the link and choose "Save link as".
+2. Go to `http://YOUR-WLED-IP/edit` and upload the file.
+3. Open `http://YOUR-WLED-IP/previews.htm` and bookmark it.
 
-It shows the palette that is on your lights now. Tapping an effect starts it with its default settings on all selected segments. If you pick another palette under "Colors", that is set too.
+That's it. No flashing, and nothing in WLED gets changed. If you don't like it, delete the file in that same editor.
 
-You can also just open the file on a computer and type your WLED's address.
+Please don't rename it to `index.htm`, because then it opens instead of the normal WLED page.
 
-Nothing in WLED itself is changed. To remove it, delete `previews.htm` in the same editor. The recordings (2 MB) are too big for many controllers, so the page loads them from GitHub: the device you view it on needs internet access.
+Don't want to upload anything? Open the file on your computer and type in your WLED's IP.
 
-## Good to know
+## Things you might run into
 
-- Recorded from WLED 16.0.1 on a strip of 300 LEDs. On a shorter or longer strip, patterns look wider or narrower.
-- Previews show each effect at its default settings, not your own slider positions.
-- Slow effects play faster in the list so you can notice them. Flashing effects stand still there and play slowed down when enlarged.
-- Effects that react to sound follow WLED's built-in pretend music.
-- Nine effects that add colors together (such as Pacifica and Aurora) are close, not exact.
-- 1D effects only. No matrix (2D) effects.
-- Needs a browser from 2023 or later.
+**The previews are empty.** The recordings are about 2 MB, which is too much for a lot of boards, so the page loads them from GitHub. The phone or computer you're using needs internet. If it has internet, try a newer browser (anything from 2023 on should be fine).
+
+**It doesn't look the same on my strip.** I recorded everything on 300 LEDs with the default settings of each effect. If your strip is shorter or longer, the patterns will look wider or narrower.
+
+**My sliders got reset.** Tapping an effect starts it with its default settings, so it matches the preview. Your palette stays, unless you pick a different one under "Colors".
+
+**An effect is slower than in the list.** I sped up the really slow ones a little, otherwise they look frozen. Hold the preview to see the real speed.
+
+**The sound effects don't match my music.** They can't. Those were recorded with the fake music WLED has built in.
+
+**Where are the 2D effects?** Not included. I only have a strip.
+
+A few effects that mix colors (Pacifica, Aurora and some of the PS ones) are close but not perfect.
 
 ## How it works
 
-Six effects (Palette, Flow, Blends, Twinkleup, Twinklefox, Candle Multi) run WLED's own formulas in the browser. The other 155 are recordings from a real strip, read from WLED's live view while it showed the Rainbow palette. In that palette each hue stands for one place, so every LED can be stored as "place in the palette + brightness" and drawn in any other palette later. That also keeps them small, about 13 KB each.
+I set the strip to the Rainbow palette and recorded what WLED's live view sends out. In that palette every color is one exact spot, so I can tell which part of the palette each LED was showing and swap in any other palette later. That's why the previews follow your colors.
 
-To record your own (Python 3 with numpy; the strip is dimmed meanwhile and put back afterwards):
+Six effects (Palette, Flow, Blends, Twinkleup, Twinklefox and Candle Multi) aren't recordings. They run WLED's own math in the browser.
+
+## Recording your own
+
+You need Python 3 and numpy. Your strip goes very dim while it records and goes back to normal after.
 
 ```
 python tools/record.py 192.168.1.50 raw 9 67 110
 python tools/pack.py raw previews
 ```
 
-To try the page with your own recordings, serve the folder (`python -m http.server`) and open `http://localhost:8000/previews.htm?local`.
+The numbers are effect IDs. To see your own recordings, run `python -m http.server` in this folder and open `http://localhost:8000/previews.htm?local`.
 
-## License
+## Found a problem?
 
-[EUPL-1.2](LICENSE), like WLED, because the formulas and palettes come from it. This is a separate project, not part of WLED. It was written with the help of AI (Claude) and checked against a real strip.
+[Open an issue](https://github.com/exznomak/wled-effect-previews/issues) and tell me your WLED version, your board and what you saw. So far it's only been recorded and tested with 16.0.1, so reports from other versions really help.
+
+## Credits
+
+All the effects and palettes come from [WLED](https://github.com/wled/WLED) and the people who make it. This is just a side project and isn't connected to them. I had help from AI (Claude) with the code.
+
+License is [EUPL-1.2](LICENSE), same as WLED.
