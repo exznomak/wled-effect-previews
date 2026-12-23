@@ -55,7 +55,7 @@ The numbers are effect IDs. To see your own recordings, run `python -m http.serv
 
 ## Found a problem?
 
-[Open an issue](https://github.com/exznomak/wled-effect-previews/issues) and tell me your WLED version, your board and what you saw. So far it's only been recorded and tested with 16.0.1, so reports from other versions really help.
+[Open an issue](https://github.com/exznomak/wled-effect-previews/issues) and tell me your WLED version, your board and what you saw.
 
 ## Credits
 
